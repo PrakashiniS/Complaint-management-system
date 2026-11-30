@@ -65,9 +65,11 @@ if (isset($_POST['start_work'])) {
 
     $sql = "UPDATE complaints_detail 
             SET status = 10 
-            WHERE id = (SELECT problem_id FROM manager WHERE task_id = '$id')";
+            WHERE id = (SELECT problem_id FROM manager WHERE task_id = ?)";
 
-$query_run = mysqli_query($conn, $sql);
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("s", $id);
+$query_run = $stmt->execute();
 if($query_run){
     $res =[
         "status" => 200,
